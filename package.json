@@ -1,7 +1,7 @@
 {
   "name": "homebridge-ledvance-tinytuya",
-  "version": "0.3.1",
-  "description": "Unofficial local Homebridge integration for compatible LEDVANCE SMART+ RGB+CCT bulbs",
+  "version": "0.4.0",
+  "description": "Local control of compatible LEDVANCE SMART+ lights from Apple Home, HomePod and Siri",
   "main": "index.js",
   "keywords": [
     "homebridge-plugin",
@@ -9,7 +9,9 @@
     "tuya",
     "tinytuya",
     "homekit",
-    "smart-light"
+    "smart-light",
+    "homepod",
+    "siri"
   ],
   "engines": {
     "node": ">=20",
@@ -22,7 +24,11 @@
     "docs",
     "examples",
     "CHANGELOG.md",
-    "SECURITY.md"
+    "SECURITY.md",
+    "config.schema.json",
+    "scripts/setup.py",
+    "install.sh",
+    "scripts/termux-start.sh"
   ],
   "license": "UNLICENSED",
   "scripts": {

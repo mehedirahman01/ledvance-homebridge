@@ -27,6 +27,8 @@ function buildInstance(){
 function state(brightness){return {on:true,mode:'white',brightness,temperature:250,hue:0,saturation:0,presets:{}};}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
+  const defaultPython=new registered({info(){},warn(){}},{id:'test',ip:'10.0.0.1',key:'fake'});
+  assert.equal(defaultPython.config.pythonPath,require('node:path').join(require('node:os').homedir(),'.local','share','ledvance-homebridge','venv','bin','python'));
   let instance=buildInstance();
   assert.equal(instance.getServices().length,6);
   assert.equal(instance.light.primary,true);

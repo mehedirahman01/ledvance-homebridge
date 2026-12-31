@@ -29,3 +29,7 @@ tinytuya.json
 *.key
 *secret*
 plugin-backups/
+
+# Private wizard backups
+config.json.ledvance-backup-*
+.ledvance-*

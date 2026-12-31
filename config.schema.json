@@ -1,0 +1,225 @@
+{
+  "pluginAlias": "LedvanceTinyTuya",
+  "pluginType": "accessory",
+  "singular": false,
+  "headerDisplay": "Connect your compatible LEDVANCE SMART+ bulb to HomePod, Siri and Apple Home. Use the local device details from your own lamp. Run the guided installer to prepare Python first.",
+  "schema": {
+    "type": "object",
+    "required": [
+      "name",
+      "id",
+      "ip",
+      "key"
+    ],
+    "properties": {
+      "name": {
+        "title": "Light name",
+        "type": "string",
+        "minLength": 1,
+        "default": "Smart Light"
+      },
+      "id": {
+        "title": "Device ID",
+        "type": "string",
+        "minLength": 1
+      },
+      "ip": {
+        "title": "Lamp LAN IP address",
+        "type": "string",
+        "minLength": 1,
+        "description": "Use the lamp’s local IPv4 address; reserve it on your router if possible."
+      },
+      "key": {
+        "title": "Private local key",
+        "type": "string",
+        "minLength": 16,
+        "maxLength": 16,
+        "x-schema-form": {
+          "type": "password"
+        },
+        "description": "The key stays in your local Homebridge configuration. Never include it in reports."
+      },
+      "version": {
+        "title": "Tuya protocol version",
+        "type": "number",
+        "default": 3.5,
+        "enum": [
+          3.3,
+          3.4,
+          3.5
+        ]
+      },
+      "pythonPath": {
+        "title": "Custom Python interpreter (optional)",
+        "type": "string",
+        "description": "Leave empty when installed with install.sh. Existing advanced configurations may specify an absolute path."
+      },
+      "presets": {
+        "title": "Preset switches (optional)",
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "warmWhite",
+            "neutralWhite",
+            "coolWhite",
+            "nightLight",
+            "red",
+            "green",
+            "blue"
+          ]
+        },
+        "description": "Omit for defaults; [] disables all presets.",
+        "default": [
+          "warmWhite",
+          "neutralWhite",
+          "coolWhite",
+          "nightLight"
+        ]
+      },
+      "presetBrightness": {
+        "title": "Custom preset brightness (%)",
+        "type": "object",
+        "properties": {
+          "warmWhite": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "title": "warmWhite"
+          },
+          "neutralWhite": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "title": "neutralWhite"
+          },
+          "coolWhite": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "title": "coolWhite"
+          },
+          "nightLight": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "title": "nightLight"
+          },
+          "red": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "title": "red"
+          },
+          "green": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "title": "green"
+          },
+          "blue": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "title": "blue"
+          }
+        }
+      },
+      "presetPrefix": {
+        "title": "Preset prefix",
+        "type": "string"
+      },
+      "pollSeconds": {
+        "title": "Polling interval (seconds)",
+        "type": "integer",
+        "minimum": 5,
+        "maximum": 120,
+        "default": 15
+      },
+      "minMired": {
+        "title": "Cool white limit (mired)",
+        "type": "integer",
+        "minimum": 140,
+        "maximum": 499,
+        "default": 153
+      },
+      "maxMired": {
+        "title": "Warm white limit (mired)",
+        "type": "integer",
+        "minimum": 141,
+        "maximum": 500,
+        "default": 370
+      },
+      "whitePaletteMatch": {
+        "title": "Match Apple white palette",
+        "type": "boolean",
+        "default": true
+      },
+      "whiteSaturationThreshold": {
+        "title": "Near-neutral saturation threshold (%)",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100,
+        "default": 10
+      },
+      "whiteAliases": {
+        "title": "Advanced custom white aliases",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "hue",
+            "saturation",
+            "kelvin"
+          ],
+          "properties": {
+            "hue": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 360
+            },
+            "saturation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "kelvin": {
+              "type": "number",
+              "minimum": 1
+            }
+          }
+        }
+      },
+      "debugControls": {
+        "title": "Diagnostic control logging",
+        "type": "boolean",
+        "default": false
+      }
+    }
+  },
+  "form": [
+    "name",
+    "id",
+    "ip",
+    "key",
+    "version",
+    {
+      "type": "fieldset",
+      "title": "Advanced settings (optional)",
+      "items": [
+        "pythonPath",
+        "presets",
+        "presetBrightness",
+        "presetPrefix",
+        "pollSeconds",
+        "minMired",
+        "maxMired",
+        "whitePaletteMatch",
+        "whiteSaturationThreshold",
+        "whiteAliases",
+        "debugControls"
+      ]
+    }
+  ]
+}
