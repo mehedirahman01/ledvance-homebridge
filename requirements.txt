@@ -1,3 +1,2 @@
-# Install into the Python environment used by the Homebridge accessory.
-# The precise version on the original hardware was not recorded.
-tinytuya
+# Version used in the working Pixel 7 setup.
+tinytuya==1.22.1

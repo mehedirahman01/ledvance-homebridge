@@ -12,7 +12,7 @@ if [[ ! -f "$CURRENT/package.json" ]]; then
 fi
 INSTALLED="$(node -p 'require(process.argv[1]).version' "$CURRENT/package.json")"
 case "$INSTALLED" in
-  0.1.0|0.2.0|0.2.1|0.2.2|0.2.3|0.3.0|0.3.1) ;;
+  0.1.0|0.2.0|0.2.1|0.2.2|0.2.3|0.3.0|0.3.1|0.4.0) ;;
   *) echo "Unsupported installed version $INSTALLED. No changes made."; exit 1 ;;
 esac
 BACKUP="$HOME/.ledvance-homebridge-backups/$(date +%Y%m%d-%H%M%S)"

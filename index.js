@@ -1,6 +1,7 @@
 'use strict';
 const { spawn } = require('node:child_process');
 const path = require('node:path');
+const os = require('node:os');
 const PLUGIN = 'homebridge-ledvance-tinytuya';
 const NAME = 'LedvanceTinyTuya';
 const DEFAULT_PRESETS = ['warmWhite','neutralWhite','coolWhite','nightLight'];
@@ -57,9 +58,10 @@ module.exports=api=>{
   }
   class LedvanceTinyTuya {
     constructor(log,config){
-      this.log=log;this.config=config;
+      this.log=log;
+      this.config={...config, pythonPath: config.pythonPath || path.join(os.homedir(),'.local','share','ledvance-homebridge','venv','bin','python')};
       for(const k of ['id','ip','key','pythonPath']){
-        if(typeof config[k]!=='string'||!config[k])throw new Error('Missing config field: '+k);
+        if(typeof this.config[k]!=='string'||!this.config[k])throw new Error('Missing config field: '+k);
       }
       this.information=new Service.AccessoryInformation();
       this.information.setCharacteristic(C.Manufacturer,'LEDVANCE')

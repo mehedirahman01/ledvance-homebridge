@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — guided setup release candidate
+
+- Add macOS/Termux installer, private device setup wizard with a read-only compatibility check, and Homebridge Settings schema.
+- Support optional Termux:Boot startup with limited recovery and document migration without re-pairing.
+- Promote HomePod and Siri in the README; keep experimental media sync excluded.
+- Document the tested lamp’s local-key retrieval from LEDVANCE app device settings. Physical regression is still pending.
+
 ## 0.3.1 — manual-controls-only public release candidate
 
 - Preserve the existing accessory identity, native white/RGB controls, presets, exact swatch mappings, serialized command handling, and write verification.
