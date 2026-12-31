@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible issue with the local bridge.
+title: "[Bug]: "
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Versions and platform
+      placeholder: Plugin version, Homebridge version, Node/Python versions, host OS
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Lamp hardware and Tuya protocol
+      placeholder: Model, protocol version, DPS layout if known (no device ID or local key)
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened and how to reproduce it?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs (optional)
+      description: Remove local keys, IDs, private IPs, credentials and personal information.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have removed all credentials and personal device information.
+          required: true

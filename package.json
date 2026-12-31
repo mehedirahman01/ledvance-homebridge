@@ -1,0 +1,32 @@
+{
+  "name": "homebridge-ledvance-tinytuya",
+  "version": "0.3.1",
+  "description": "Unofficial local Homebridge integration for compatible LEDVANCE SMART+ RGB+CCT bulbs",
+  "main": "index.js",
+  "keywords": [
+    "homebridge-plugin",
+    "ledvance",
+    "tuya",
+    "tinytuya",
+    "homekit",
+    "smart-light"
+  ],
+  "engines": {
+    "node": ">=20",
+    "homebridge": ">=2.0.0 <3.0.0"
+  },
+  "files": [
+    "index.js",
+    "bulb.py",
+    "requirements.txt",
+    "docs",
+    "examples",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node scripts/test.js",
+    "pack:check": "npm pack --dry-run --ignore-scripts"
+  }
+}

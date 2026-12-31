@@ -1,0 +1,31 @@
+# Dependencies, build products, caches
+node_modules/
+*.tgz
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+*.log
+
+# Local Homebridge and TinyTuya data (may contain device credentials)
+.env
+.env.*
+!.env.example
+config.json
+config.local.json
+.homebridge/
+devices.json
+snapshot.json
+tuya-raw.json
+tinytuya.json
+*.pem
+*.key
+*secret*
+plugin-backups/

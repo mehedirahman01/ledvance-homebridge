@@ -1,0 +1,18 @@
+{
+  "accessory": "LedvanceTinyTuya",
+  "name": "Smart Light",
+  "id": "REPLACE_WITH_DEVICE_ID",
+  "ip": "192.0.2.10",
+  "key": "REPLACE_WITH_LOCAL_KEY",
+  "pythonPath": "/absolute/path/to/venv/bin/python",
+  "version": 3.5,
+  "minMired": 153,
+  "maxMired": 370,
+  "presets": [
+    "warmWhite",
+    "neutralWhite",
+    "coolWhite",
+    "nightLight"
+  ],
+  "pollSeconds": 15
+}
