@@ -2,7 +2,7 @@
 
 The guided installer is a release candidate. Keep the known working plugin installed until validation is complete.
 
-- [ ] Owner selects the repository license (currently UNLICENSED).
+- [x] Repository is licensed under MIT; the license file and package metadata agree.
 - [ ] Run `npm test` and `npm run pack:check`.
 - [ ] On the original Mac, confirm the subcommands, device wizard, existing-config migration, and installed GUI settings.
 - [ ] On Pixel 7, confirm fresh Termux installation, existing pairing migration, multiple lamps, boot and recovery.

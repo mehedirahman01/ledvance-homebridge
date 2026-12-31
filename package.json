@@ -28,9 +28,11 @@
     "config.schema.json",
     "scripts/setup.py",
     "install.sh",
-    "scripts/termux-start.sh"
+    "scripts/termux-start.sh",
+    "assets",
+    "LICENSE"
   ],
-  "license": "UNLICENSED",
+  "license": "MIT",
   "scripts": {
     "test": "node scripts/test.js",
     "pack:check": "npm pack --dry-run --ignore-scripts"

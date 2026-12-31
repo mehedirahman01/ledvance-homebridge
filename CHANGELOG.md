@@ -2,6 +2,7 @@
 
 ## 0.4.0 — guided setup release candidate
 
+- Add the original HomePod problem statement, local-control architecture diagram, and MIT license.
 - Add macOS/Termux installer, private device setup wizard with a read-only compatibility check, and Homebridge Settings schema.
 - Support optional Termux:Boot startup with limited recovery and document migration without re-pairing.
 - Promote HomePod and Siri in the README; keep experimental media sync excluded.

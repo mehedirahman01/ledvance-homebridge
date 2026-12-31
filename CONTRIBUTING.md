@@ -1,6 +1,6 @@
 # Contributing
 
-These instructions apply once the owner has selected a license and enabled outside contributions.
+Contributions are welcome under the [MIT License](LICENSE).
 
 1. Use Node.js 20+ and a Python 3 interpreter (Python 3.11 is used in CI).
 2. Run `npm test`. This does not require Homebridge, a real bulb, cloud credentials, TinyTuya or media.

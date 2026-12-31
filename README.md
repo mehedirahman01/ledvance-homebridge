@@ -2,16 +2,19 @@
 
 **Control compatible LEDVANCE SMART+ Wi-Fi lights using your HomePod, Siri and Apple Home — even without native HomeKit support.**
 
-Use a Mac or a spare Android phone as a Homebridge host. Once set up, everyday light commands travel over your local Wi-Fi, without a vendor-cloud round trip. Your HomePod is the voice controller, not the bridge host.
+## Why I built this
 
-```text
-HomePod / Siri / Apple Home
-             │
-       Homebridge host
-      (Mac or Android)
-             │ local Wi-Fi
-        LEDVANCE light
-```
+I wanted to control my LEDVANCE SMART+ Wi-Fi bulb with my HomePod. Apple Home or HomeKit compatibility was not listed for my bulb, and when I tried to add it to Apple Home, I couldn't connect it directly.
+
+Rather than replace a perfectly good light, I built this local Homebridge integration. I first got it working on my Mac, then moved the bridge to a spare Pixel 7 running Termux so I could use my HomePod even when the Mac was off.
+
+This is for owners of compatible bulbs with the same problem. It does not claim that every LEDVANCE device lacks native Apple Home support or that every model is supported by this plugin.
+
+## How it works
+
+![HomePod or Apple Home sends commands to Homebridge on an always-on Mac or Android phone; the LEDVANCE plugin uses TinyTuya to reach the compatible Wi-Fi bulb locally.](assets/architecture.svg)
+
+Your HomePod is the voice controller, not the bridge host. Once set up, everyday light commands travel over your local Wi-Fi without a vendor-cloud round trip.
 
 ## What you can do
 
@@ -80,14 +83,16 @@ If you already use Homebridge Config UI, the installed plugin includes a Setting
 
 [Technical compatibility and full settings](docs/compatibility.md) · [Control details and troubleshooting](docs/controls.md) · [Developer and release notes](docs/release.md)
 
-## Why this project exists
+## A note on compatibility
 
-Some compatible LEDVANCE Wi-Fi lamps are accessible with TinyTuya's local protocol even when another Homebridge integration cannot establish their Tuya 3.5 session. The original implementation was tested on a compatible lamp; it fixes the native white-light and RGB behaviour rather than pretending that white RGB output reproduces the dedicated white LEDs.
-
-The current release is manual-controls only. Experimental screen, camera, audio, music and ambient synchronization are intentionally excluded.
+The custom TinyTuya backend supports local control of the tested Tuya 3.5 bulb, including the native white-light and RGB behaviour. Other models require independent verification. The current release is manual-controls only; experimental screen, camera, audio, music and ambient synchronization are intentionally excluded.
 
 ## Privacy and project status
 
 The plugin uses the locally installed Python TinyTuya library. It does not include credentials, a cloud relay, telemetry, custom web server, or media capture. Initial lamp pairing or obtaining your local key may still need an authorized cloud/account flow. Never publish your filled Homebridge configuration, local key or backup.
 
-This is an unofficial independent project, not affiliated with or endorsed by LEDVANCE, Apple, Tuya, Homebridge or TinyTuya. The project is still marked `UNLICENSED` until the owner selects a license. See [SECURITY.md](SECURITY.md).
+This is an unofficial independent project, not affiliated with or endorsed by LEDVANCE, Apple, Tuya, Homebridge or TinyTuya. See [SECURITY.md](SECURITY.md).
+
+## License
+
+This project is released under the [MIT License](LICENSE). It uses the separately installed [Homebridge](https://github.com/homebridge/homebridge) (Apache-2.0) and [TinyTuya](https://github.com/jasonacox/tinytuya) (MIT); each retains its own license. These upstream projects are not bundled in this repository.
